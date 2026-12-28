@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aniket Chatterjee — Quality Analyst, Automation &amp; Content Builder</title>
+  <title>Aniket Chatterjee — Precision Systems, Storytelling &amp; Gacha Piloting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-black: #040405;
-      --bg-panel: rgba(12, 13, 18, 0.78);
-      --bg-panel-hover: rgba(18, 20, 27, 0.92);
-      --silver-bright: #f4f6fa;
-      --silver-mid: #b6beca;
-      --silver-dim: #757c8a;
-      --silver-line: rgba(215, 222, 235, 0.16);
-      --gold-light: #fbe7a1;
+      --bg-black: #040406;
+      --bg-panel: rgba(11, 12, 17, 0.80);
+      --bg-panel-hover: rgba(17, 19, 27, 0.94);
+      --silver-bright: #f5f7fb;
+      --silver-mid: #b8c0ce;
+      --silver-dim: #6e7685;
+      --silver-line: rgba(218, 225, 238, 0.15);
+      --gold-light: #fce9a8;
       --gold-main: #d4af37;
-      --gold-deep: #9a7418;
+      --gold-deep: #997317;
       --gold-line: rgba(212, 175, 55, 0.36);
-      --gold-glow: rgba(212, 175, 55, 0.26);
+      --gold-glow: rgba(212, 175, 55, 0.25);
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-accent: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,9 +35,10 @@
     body {
       background-color: var(--bg-black);
       color: var(--silver-bright);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: var(--font-body);
       overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }
     ::selection { background: var(--gold-main); color: #050505; }
 
@@ -41,21 +48,21 @@
       top: 0; left: 0;
       height: 2px;
       width: 0%;
-      z-index: 150;
+      z-index: 160;
       background: linear-gradient(90deg, var(--silver-mid) 0%, var(--silver-bright) 65%, var(--gold-main) 100%);
-      box-shadow: 0 0 10px var(--gold-glow);
+      box-shadow: 0 0 12px var(--gold-glow);
     }
 
-    /* Fixed Background Video + Ambient Studio Gradient */
+    /* Fixed Background Video + Studio Vignette */
     .ambient-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 68% 48% at 50% 30%, rgba(210, 218, 232, 0.09) 0%, transparent 72%),
-        radial-gradient(circle at 85% 18%, rgba(212, 175, 55, 0.05) 0%, transparent 48%),
-        #040405;
+        radial-gradient(ellipse 68% 48% at 50% 28%, rgba(210, 218, 232, 0.09) 0%, transparent 72%),
+        radial-gradient(circle at 86% 18%, rgba(212, 175, 55, 0.05) 0%, transparent 48%),
+        #040406;
     }
     #bgLoopVideo {
       position: fixed;
@@ -63,20 +70,20 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.32;
+      opacity: 0.30;
       z-index: 1;
       pointer-events: none;
-      filter: contrast(1.08) brightness(0.85);
+      filter: contrast(1.08) brightness(0.84);
     }
     .video-vignette {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 42%, rgba(4,4,5,0.25) 0%, rgba(4,4,5,0.78) 85%);
+      background: radial-gradient(circle at 50% 42%, rgba(4,4,6,0.24) 0%, rgba(4,4,6,0.82) 86%);
     }
 
-    /* Fixed Pure-Silver Portrait & Particle Canvas */
+    /* Pure-Silver Portrait & Particle Canvas */
     #particleCanvas {
       position: fixed;
       inset: 0;
@@ -86,7 +93,7 @@
       pointer-events: none;
     }
 
-    /* Custom Precision Cursor (Desktop Only) */
+    /* Precision Desktop Cursor */
     .cursor-dot, .cursor-ring {
       position: fixed;
       top: -100px; left: -100px;
@@ -95,17 +102,14 @@
       border-radius: 50%;
       transform: translate(-50%, -50%);
     }
-    .cursor-dot {
-      width: 5px; height: 5px;
-      background: var(--silver-bright);
-    }
+    .cursor-dot { width: 5px; height: 5px; background: var(--silver-bright); }
     .cursor-ring {
-      width: 32px; height: 32px;
-      border: 1px solid rgba(212, 175, 55, 0.52);
+      width: 34px; height: 34px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
       transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease, left 0.08s ease-out, top 0.08s ease-out;
     }
     .cursor-ring.active {
-      width: 48px; height: 48px;
+      width: 50px; height: 50px;
       border-color: var(--gold-light);
       background: rgba(212, 175, 55, 0.09);
     }
@@ -113,35 +117,33 @@
       .cursor-dot, .cursor-ring { display: none; }
     }
 
-    /* Top Navigation Bar (Fail-Safe CSS Animation Included) */
+    /* Navigation Bar */
     header {
       position: fixed;
       top: 0; left: 0; width: 100%;
-      height: 72px;
+      height: 74px;
       padding: 0 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      background: rgba(4, 4, 5, 0.8);
-      backdrop-filter: blur(12px);
+      background: rgba(4, 4, 6, 0.82);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       opacity: 0;
       transform: translateY(-12px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
-    header.ready {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    header.ready { opacity: 1; transform: translateY(0); }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 0.9rem;
-      letter-spacing: 0.14em;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--silver-bright);
     }
@@ -160,9 +162,10 @@
       position: relative;
       color: var(--silver-mid);
       text-decoration: none;
-      font-size: 0.74rem;
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
       font-weight: 500;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 4px 0;
       transition: color 0.2s ease;
@@ -187,6 +190,7 @@
       border: 1px solid var(--gold-line);
       background: rgba(212, 175, 55, 0.1);
       color: var(--gold-light);
+      font-family: var(--font-heading);
       font-size: 0.73rem;
       font-weight: 600;
       letter-spacing: 0.1em;
@@ -200,14 +204,14 @@
       box-shadow: 0 0 20px var(--gold-glow);
     }
 
-    /* Mobile Menu Toggle */
     .menu-toggle {
       display: none;
       background: transparent;
       border: 1px solid var(--silver-line);
       color: var(--silver-bright);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 8px;
+      font-family: var(--font-heading);
       font-size: 0.75rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -216,29 +220,29 @@
     .mobile-drawer {
       display: none;
       position: fixed;
-      top: 72px; left: 0; width: 100%;
-      background: rgba(7, 8, 11, 0.97);
+      top: 74px; left: 0; width: 100%;
+      background: rgba(7, 8, 12, 0.97);
       border-bottom: 1px solid var(--gold-line);
       padding: 20px 6%;
       z-index: 99;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       backdrop-filter: blur(16px);
     }
     .mobile-drawer.open { display: flex; }
     .mobile-drawer a {
       color: var(--silver-bright);
       text-decoration: none;
+      font-family: var(--font-heading);
       font-size: 0.85rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       padding: 6px 0;
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
     /* ==========================================================
-       HERO SECTION — CENTERED FLEX STACK
-       Portrait Box Strictly Above Title on Mobile, 1080p & 2K
+       HERO SECTION — PORTRAIT LOCKED STRICTLY ABOVE TITLE
     ========================================================== */
     .hero {
       position: relative;
@@ -249,30 +253,25 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: clamp(8px, 1.8svh, 20px);
+      gap: clamp(8px, 1.8svh, 18px);
       padding: 84px 5% 28px;
       overflow: hidden;
     }
-
-    /* Non-Collapsing Portrait Target Zone Above Title */
     #portraitAnchor {
       flex: 0 0 auto;
       width: min(86vw, 460px);
-      height: clamp(200px, 41svh, 420px);
+      height: clamp(200px, 40svh, 415px);
       position: relative;
       pointer-events: none;
     }
-
     .title-stage {
       flex: 0 0 auto;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       text-align: center;
       position: relative;
       z-index: 20;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     .scan-line {
       width: 0%;
       max-width: 500px;
@@ -283,18 +282,15 @@
       opacity: 0;
       transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
     }
-    .scan-line.active {
-      width: 72%;
-      opacity: 1;
-    }
+    .scan-line.active { width: 72%; opacity: 1; }
 
     .status-overline {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.64rem, 1vw, 0.75rem);
-      letter-spacing: 0.2em;
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 0.95vw, 0.74rem);
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--silver-mid);
       margin-bottom: 6px;
@@ -302,10 +298,7 @@
       transform: translateY(8px);
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .status-overline.ready {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .status-overline.ready { opacity: 1; transform: translateY(0); }
     .status-pulse {
       width: 7px; height: 7px;
       border-radius: 50%;
@@ -321,27 +314,28 @@
     .word-mask {
       overflow: hidden;
       display: inline-block;
-      padding: 2px 8px 6px;
+      padding: 2px 10px 6px;
     }
     .metallic-word {
       display: inline-flex;
       justify-content: center;
       align-items: baseline;
-      font-size: clamp(2.35rem, 8.2vw, 6.8rem);
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      line-height: 0.96;
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 0.98;
       text-transform: uppercase;
       user-select: none;
-      background: linear-gradient(180deg, #ffffff 0%, #e3e7ee 42%, #7d8592 80%, #cfd5df 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e4e8f0 42%, #7d8592 80%, #d2d8e2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.9));
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.92));
     }
     .char-cell {
       display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #e3e7ee 42%, #7d8592 80%, #cfd5df 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e4e8f0 42%, #7d8592 80%, #d2d8e2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -349,10 +343,7 @@
       opacity: 0;
       transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease;
     }
-    .char-cell.visible {
-      transform: translateY(0%);
-      opacity: 1;
-    }
+    .char-cell.visible { transform: translateY(0%); opacity: 1; }
     .char-cell.cipher-gold {
       background: linear-gradient(180deg, #fff8d6 0%, var(--gold-light) 45%, var(--gold-main) 90%);
       -webkit-background-clip: text;
@@ -361,42 +352,45 @@
     }
 
     .hero-meta {
-      max-width: 840px;
-      margin: 10px auto 0;
+      max-width: 880px;
+      margin: 12px auto 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      padding: 13px 18px;
-      border-radius: 14px;
-      background: rgba(10, 11, 15, 0.78);
+      padding: 14px 20px;
+      border-radius: 15px;
+      background: rgba(10, 11, 16, 0.80);
       border: 1px solid var(--silver-line);
       backdrop-filter: blur(12px);
       opacity: 0;
       transform: translateY(12px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
-    .hero-meta.ready {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .hero-meta.ready { opacity: 1; transform: translateY(0); }
     .identity-line {
       text-align: left;
-      font-size: clamp(0.9rem, 1.35vw, 1.08rem);
+      font-size: clamp(0.95rem, 1.4vw, 1.14rem);
       color: var(--silver-bright);
     }
-    .identity-line strong { font-weight: 700; color: #fff; }
+    .identity-line strong {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
     .identity-line em {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: var(--font-accent);
       font-style: italic;
+      font-size: 1.16em;
       color: var(--gold-light);
       margin-left: 4px;
     }
     .identity-sub {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       color: var(--silver-mid);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
     .hero-actions {
       display: flex;
@@ -408,8 +402,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 18px;
+      padding: 10px 19px;
       border-radius: 999px;
+      font-family: var(--font-heading);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -417,7 +412,6 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      font-family: inherit;
       transition: all 0.25s ease;
     }
     .btn-gold-sm {
@@ -438,55 +432,146 @@
     }
 
     /* ==========================================================
-       MAIN CONTENT SECTIONS (TRANSLUCENT SO BG-LOOP.MP4 SHOWS)
+       STORYTELLING SURFACE & WORD-BY-WORD ANIMATION STYLES
     ========================================================== */
     .main-surface {
       position: relative;
       z-index: 15;
-      background: linear-gradient(180deg, rgba(4,4,5,0.35) 0%, rgba(4,4,5,0.78) 90px, rgba(4,4,5,0.84) 100%);
+      background: linear-gradient(180deg, rgba(4,4,6,0.34) 0%, rgba(4,4,6,0.80) 90px, rgba(4,4,6,0.87) 100%);
     }
     section.section-block {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 88px 5%;
+      padding: 96px 5%;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-main);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .eyebrow::before {
       content: "";
-      width: 24px; height: 1px;
+      width: 26px; height: 1px;
       background: linear-gradient(90deg, var(--gold-main), transparent);
     }
     .sec-title {
-      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-heading);
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
       line-height: 1.15;
-      margin-bottom: 16px;
-      background: linear-gradient(95deg, #ffffff 0%, #d2d8e2 68%, var(--gold-light) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      margin-bottom: 18px;
+      color: var(--silver-bright);
+    }
+    .sec-title em {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.08em;
+      color: var(--gold-light);
     }
     .sec-desc {
       color: var(--silver-mid);
-      max-width: 720px;
-      font-size: 1.02rem;
-      line-height: 1.75;
+      max-width: 760px;
+      font-size: 1.04rem;
+      line-height: 1.8;
     }
 
-    /* Native Scroll Reveal Animation */
+    /* Word-by-Word Masked Generation (Triggered on Scroll) */
+    .word-gen .w-tok {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(15px);
+      filter: blur(4px);
+      transition:
+        opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--w-delay, 0ms);
+      will-change: opacity, transform, filter;
+    }
+    .word-gen.in-view .w-tok {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Scroll-Lit Manifesto (Words Light Up Live With Scrollbar) */
+    .manifesto-wrap {
+      margin-top: 28px;
+      padding: 38px 36px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(12, 13, 19, 0.88) 0%, rgba(19, 17, 12, 0.82) 100%);
+      border: 1px solid var(--silver-line);
+      backdrop-filter: blur(12px);
+    }
+    .scroll-lit-paragraph {
+      font-family: var(--font-heading);
+      font-size: clamp(1.22rem, 2.25vw, 1.82rem);
+      font-weight: 500;
+      line-height: 1.56;
+      letter-spacing: -0.01em;
+    }
+    .scroll-lit-paragraph .lit-word {
+      color: rgba(180, 188, 204, 0.22);
+      transition: color 0.18s ease, text-shadow 0.18s ease;
+    }
+    .scroll-lit-paragraph .lit-word.lit {
+      color: var(--silver-bright);
+    }
+    .scroll-lit-paragraph .lit-word.gold-key.lit {
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Three Pillars of Client Care */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .pillar-card {
+      padding: 28px 26px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--silver-line);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .pillar-card:hover {
+      border-color: var(--gold-line);
+      transform: translateY(-4px);
+    }
+    .pillar-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 10px;
+    }
+    .pillar-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.16rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--silver-mid);
+      line-height: 1.7;
+    }
+
+    /* Standard Block Reveal */
     .reveal-up {
       opacity: 0;
       transform: translateY(24px);
@@ -497,19 +582,134 @@
       transform: translateY(0);
     }
 
-    /* 8-Service Freelance Grid */
+    /* ==========================================================
+       CHAPTER II: THE GRINDER'S CODE & STATIC DRAGON CREST
+    ========================================================== */
+    .codex-card {
+      position: relative;
+      margin-top: 32px;
+      border-radius: 22px;
+      padding: 44px 40px;
+      background: linear-gradient(135deg, rgba(11, 12, 17, 0.94) 0%, rgba(22, 18, 11, 0.90) 100%);
+      border: 1px solid var(--gold-line);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      align-items: center;
+      gap: 34px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.95);
+    }
+    .codex-card.no-dragon { grid-template-columns: 1fr; }
+    .codex-story {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .codex-story p {
+      font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+      color: var(--silver-bright);
+      line-height: 1.84;
+    }
+    .codex-story span.highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .gacha-roster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .gacha-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+    .gacha-chip::before {
+      content: "✦";
+      color: var(--gold-main);
+    }
+
+    /* STATIC Dragon Crest — Zero Movement, Engraved Framing */
+    .dragon-showcase {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, rgba(255, 255, 255, 0.02) 65%, transparent 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .dragon-emblem {
+      max-width: 100%;
+      max-height: 245px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.18));
+      /* Strictly static — no animation */
+    }
+
+    /* ==========================================================
+       CHAPTER III: INTERACTIVE FILTERABLE "WHY CHOOSE ME" SERVICES
+    ========================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--silver-line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--silver-mid);
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover {
+      color: #fff;
+      border-color: var(--gold-line);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 70%);
+      color: #060606;
+      border-color: transparent;
+      box-shadow: 0 6px 20px -6px var(--gold-glow);
+    }
+
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 20px;
-      margin-top: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+      margin-top: 28px;
     }
     .service-card {
       position: relative;
       background: var(--bg-panel);
       border: 1px solid var(--silver-line);
-      border-radius: 16px;
-      padding: 26px 24px;
+      border-radius: 18px;
+      padding: 28px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -517,12 +717,19 @@
       overflow: hidden;
       transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
     }
+    .service-card.featured-pilot {
+      border-color: rgba(212, 175, 55, 0.48);
+      background: linear-gradient(155deg, rgba(16, 17, 24, 0.90) 0%, rgba(26, 21, 12, 0.86) 100%);
+    }
+    .service-card.hidden-card {
+      display: none;
+    }
     .service-card::before {
       content: "";
       position: absolute;
       top: 0; left: -130%;
       width: 80%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.11), rgba(255, 255, 255, 0.07), transparent);
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.10), rgba(255, 255, 255, 0.06), transparent);
       transform: skewX(-22deg);
       transition: left 0.7s ease;
       pointer-events: none;
@@ -532,26 +739,65 @@
       transform: translateY(-5px);
       background: var(--bg-panel-hover);
       border-color: var(--gold-line);
-      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.9), 0 0 22px -10px var(--gold-glow);
+      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.92), 0 0 24px -10px var(--gold-glow);
+    }
+    .srv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
     .srv-num {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
       color: var(--gold-main);
       letter-spacing: 0.16em;
-      margin-bottom: 12px;
     }
+    .srv-quick-link {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--silver-mid);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.45);
+      padding-bottom: 1px;
+      cursor: pointer;
+      background: none;
+      border-top: none; border-left: none; border-right: none;
+      transition: color 0.2s ease;
+    }
+    .srv-quick-link:hover { color: var(--gold-light); }
+
     .service-card h3 {
-      font-size: 1.12rem;
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 10px;
     }
-    .service-card p {
+    .service-card p.srv-what {
       color: var(--silver-mid);
-      font-size: 0.9rem;
-      line-height: 1.62;
+      font-size: 0.91rem;
+      line-height: 1.66;
+      margin-bottom: 14px;
+    }
+    .why-me-box {
+      padding: 13px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 2px solid var(--gold-main);
       margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--silver-bright);
+      line-height: 1.58;
+    }
+    .why-me-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 4px;
     }
     .tag-list {
       display: flex;
@@ -561,7 +807,7 @@
     }
     .tag {
       font-size: 0.68rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       padding: 4px 9px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.04);
@@ -569,16 +815,18 @@
       color: var(--silver-bright);
     }
     .tag.gold {
-      border-color: rgba(212, 175, 55, 0.34);
+      border-color: rgba(212, 175, 55, 0.36);
       color: var(--gold-light);
     }
 
-    /* Award Banner + Award Credential Preview */
+    /* ==========================================================
+       CHAPTER IV: AWARD BANNER (NO SMALL THUMBNAIL) & EXPERIENCE
+    ========================================================== */
     .award-banner {
-      margin-top: 34px;
-      padding: 28px 30px;
+      margin-top: 32px;
+      padding: 30px 32px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(16, 17, 23, 0.9) 0%, rgba(28, 23, 12, 0.86) 100%);
+      background: linear-gradient(135deg, rgba(16, 17, 23, 0.92) 0%, rgba(28, 23, 12, 0.88) 100%);
       border: 1px solid var(--gold-line);
       display: flex;
       flex-wrap: wrap;
@@ -590,7 +838,7 @@
     }
     .award-badge {
       display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -602,47 +850,32 @@
       margin-bottom: 8px;
     }
     .award-banner h3 {
-      font-size: 1.32rem;
+      font-family: var(--font-heading);
+      font-size: 1.36rem;
       color: #fff;
       margin-bottom: 6px;
     }
     .award-banner p {
       color: var(--silver-mid);
       font-size: 0.93rem;
-      max-width: 650px;
+      max-width: 670px;
     }
-    .award-cta-wrap {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .award-thumb {
-      width: 58px;
-      height: 58px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--gold-main);
-      cursor: pointer;
-      display: none;
-      box-shadow: 0 0 16px var(--gold-glow);
-      transition: transform 0.25s ease;
-    }
-    .award-thumb:hover { transform: scale(1.07); }
 
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 18px;
       margin-top: 22px;
     }
     .metric-card {
-      padding: 22px 24px;
+      padding: 24px;
       border-radius: 14px;
       background: var(--bg-panel);
       border: 1px solid var(--silver-line);
       backdrop-filter: blur(10px);
     }
     .metric-val {
+      font-family: var(--font-display);
       font-size: 2rem;
       font-weight: 800;
       line-height: 1.1;
@@ -652,18 +885,16 @@
       color: transparent;
     }
     .metric-lbl {
-      margin-top: 6px;
-      font-size: 0.78rem;
+      margin-top: 8px;
+      font-size: 0.8rem;
       color: var(--silver-mid);
-      letter-spacing: 0.04em;
     }
 
-    /* Experience Timeline + Arsenal Sidebar */
     .exp-layout {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 40px;
-      margin-top: 36px;
+      margin-top: 42px;
     }
     .timeline {
       border-left: 1px solid var(--gold-line);
@@ -683,20 +914,25 @@
       box-shadow: 0 0 10px var(--gold-main);
     }
     .tl-date {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.12em;
       color: var(--gold-light);
       text-transform: uppercase;
       margin-bottom: 4px;
     }
-    .tl-role { font-size: 1.14rem; font-weight: 700; color: #fff; }
+    .tl-role {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
     .tl-org { font-size: 0.86rem; color: var(--silver-dim); margin-bottom: 10px; }
     .tl-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .tl-bullets li {
       position: relative;
@@ -724,80 +960,68 @@
       backdrop-filter: blur(10px);
     }
     .arsenal-box h4 {
-      font-size: 0.86rem;
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-light);
       margin-bottom: 14px;
     }
 
-    /* Section 04 // The Gamer's Grind + Animated Dragon Showcase */
-    .codex-card {
-      position: relative;
-      margin-top: 28px;
-      border-radius: 20px;
-      padding: 40px;
-      background: linear-gradient(135deg, rgba(11, 12, 17, 0.92) 0%, rgba(22, 18, 11, 0.88) 100%);
+    /* ==========================================================
+       CHAPTER V: INTERACTIVE COMMISSION BUILDER & CONTACT HUB
+    ========================================================== */
+    .dispatch-panel {
+      margin-top: 30px;
+      padding: 30px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(13, 14, 20, 0.92) 0%, rgba(23, 19, 11, 0.88) 100%);
       border: 1px solid var(--gold-line);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      align-items: center;
-      gap: 28px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.95);
     }
-    .codex-card.no-dragon {
-      grid-template-columns: 1fr;
+    .dispatch-title {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      color: #fff;
+      margin-bottom: 6px;
     }
-    .codex-watermark {
-      position: absolute;
-      right: -30px;
-      bottom: -30px;
-      width: 380px;
-      height: auto;
-      opacity: 0.09;
-      pointer-events: none;
-      filter: grayscale(100%) contrast(130%);
+    .dispatch-sub {
+      font-size: 0.86rem;
+      color: var(--silver-mid);
+      margin-bottom: 18px;
     }
-    .codex-quote {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      color: var(--silver-bright);
-      line-height: 1.85;
-    }
-    .codex-quote span.highlight {
-      color: var(--gold-light);
-      font-weight: 600;
-    }
-    .dragon-showcase {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
+    .dispatch-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 12px;
       align-items: center;
     }
-    .dragon-emblem {
-      max-width: 100%;
-      max-height: 250px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.28)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.16));
-      animation: dragonFloat 5s ease-in-out infinite;
+    .dispatch-select, .dispatch-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--silver-line);
+      background: rgba(5, 6, 9, 0.85);
+      color: var(--silver-bright);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease;
     }
-    @keyframes dragonFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-10px) scale(1.03); }
+    .dispatch-select:focus, .dispatch-input:focus {
+      border-color: var(--gold-main);
+    }
+    .dispatch-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Contact Grid */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
-      margin-top: 34px;
+      margin-top: 22px;
     }
     .contact-tile {
       display: flex;
@@ -817,13 +1041,14 @@
       box-shadow: 0 12px 28px -12px var(--gold-glow);
     }
     .c-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-main);
     }
     .c-val {
+      font-family: var(--font-heading);
       font-size: 0.96rem;
       font-weight: 600;
       color: var(--silver-bright);
@@ -835,12 +1060,12 @@
       margin-top: 4px;
     }
 
-    /* Award Credential Lightbox Modal */
+    /* Award Credential Lightbox Modal (ONLY Place award.png Appears) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 500;
-      background: rgba(3, 3, 5, 0.9);
+      background: rgba(3, 3, 5, 0.92);
       backdrop-filter: blur(14px);
       display: none;
       align-items: center;
@@ -868,6 +1093,7 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .modal-title {
+      font-family: var(--font-heading);
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--gold-light);
@@ -881,6 +1107,7 @@
       border-radius: 8px;
       padding: 5px 12px;
       cursor: pointer;
+      font-family: var(--font-heading);
       font-size: 0.82rem;
     }
     .modal-close:hover { border-color: var(--gold-main); color: var(--gold-light); }
@@ -900,19 +1127,19 @@
 
     footer {
       text-align: center;
-      padding: 36px 5% 48px;
+      padding: 38px 5% 50px;
       border-top: 1px solid rgba(255,255,255,0.06);
       color: var(--silver-dim);
       font-size: 0.8rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
-    footer span { color: var(--gold-main); }
+    footer span { color: var(--gold-main); font-family: var(--font-display); }
 
-    /* Responsive Breakpoints (Mobile, 1080p, 2K) */
-    @media (max-width: 920px) {
+    /* Responsive Breakpoints: Mobile, 1080p & 2K */
+    @media (max-width: 960px) {
       .exp-layout { grid-template-columns: 1fr; }
-      .codex-card { grid-template-columns: 1fr; text-align: left; }
-      .dragon-emblem { max-height: 190px; }
+      .codex-card { grid-template-columns: 1fr; }
+      .dispatch-controls { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .menu-toggle { display: inline-block; }
     }
@@ -920,16 +1147,18 @@
       header { height: 64px; }
       .mobile-drawer { top: 64px; }
       .hero { padding: 72px 4% 20px; gap: 10px; }
-      #portraitAnchor { height: clamp(180px, 37svh, 290px); width: 90vw; }
+      #portraitAnchor { height: clamp(180px, 36svh, 285px); width: 90vw; }
       .hero-meta {
         flex-direction: column;
         align-items: flex-start;
-        padding: 12px 14px;
+        padding: 13px 15px;
         gap: 10px;
       }
       .hero-actions { width: 100%; justify-content: flex-start; }
+      .manifesto-wrap { padding: 26px 22px; }
       .codex-card { padding: 28px 22px; }
-      section.section-block { padding: 70px 5%; }
+      .dragon-emblem { max-height: 190px; }
+      section.section-block { padding: 72px 5%; }
     }
   </style>
 </head>
@@ -939,7 +1168,7 @@
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
-  <!-- Background Video Loop + Studio Vignette -->
+  <!-- Background Video Loop -->
   <div class="ambient-backdrop"></div>
   <video id="bgLoopVideo" autoplay loop muted playsinline preload="auto">
     <source src="bg-loop.mp4" type="video/mp4" />
@@ -952,7 +1181,7 @@
   <!-- Pure Silver Portrait & Silver Particle Canvas -->
   <canvas id="particleCanvas"></canvas>
 
-  <!-- Top Navigation -->
+  <!-- Navigation -->
   <header id="navbar">
     <a href="#home" class="brand">
       <span class="brand-mark"></span>
@@ -960,10 +1189,10 @@
     </a>
 
     <nav class="nav-links">
-      <a href="#services" class="nav-item">Services</a>
-      <a href="#impact" class="nav-item">Impact</a>
-      <a href="#experience" class="nav-item">Experience</a>
-      <a href="#philosophy" class="nav-item">Mindset</a>
+      <a href="#story" class="nav-item">Why Me</a>
+      <a href="#grind" class="nav-item">The Grind</a>
+      <a href="#services" class="nav-item">Services &amp; Piloting</a>
+      <a href="#proof" class="nav-item">Proof</a>
       <a href="#contact" class="nav-item">Contact</a>
       <a href="Aniket_Chatterjee_Resume.pdf" target="_blank" rel="noopener" class="nav-resume-btn">
         Resume PDF &nearr;
@@ -975,17 +1204,17 @@
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#services" class="m-link">Services &amp; Projects</a>
-    <a href="#impact" class="m-link">Recognition &amp; Award</a>
-    <a href="#experience" class="m-link">Experience &amp; Skills</a>
-    <a href="#philosophy" class="m-link">The Gamer's Grind</a>
-    <a href="#contact" class="m-link">Contact Info</a>
+    <a href="#story" class="m-link">01 // What You Care About</a>
+    <a href="#grind" class="m-link">02 // Soulslike &amp; Gacha Mindset</a>
+    <a href="#services" class="m-link">03 // Commissions &amp; Piloting</a>
+    <a href="#proof" class="m-link">04 // Award &amp; Career Record</a>
+    <a href="#contact" class="m-link">05 // Quick Brief &amp; Contact</a>
     <a href="Aniket_Chatterjee_Resume.pdf" target="_blank" rel="noopener" style="color: var(--gold-light); font-weight: 700;">
       Download Resume PDF &nearr;
     </a>
   </div>
 
-  <!-- HERO: Non-Collapsing #portraitAnchor Guarantees Silver Portrait Stays Strictly Above Title -->
+  <!-- HERO: Non-Collapsing #portraitAnchor Guarantees Pure-Silver Portrait Stays Above Title -->
   <main class="hero" id="home">
     <div id="portraitAnchor" aria-hidden="true"></div>
 
@@ -994,7 +1223,7 @@
 
       <div class="status-overline" id="statusOverline">
         <span class="status-pulse"></span>
-        <span>QUALITY ANALYST &bull; AUTOMATION &bull; CONTENT SYSTEMS</span>
+        <span>QUALITY ANALYST &bull; AUTOMATION BUILDER &bull; WRITER &amp; GACHA PILOT</span>
       </div>
 
       <div>
@@ -1006,157 +1235,340 @@
       <div class="hero-meta" id="heroMeta">
         <div class="identity-line">
           <div><strong>Aniket</strong> <em>Chatterjee</em></div>
-          <div class="identity-sub">Kolkata, India &bull; MediaRadar QA &amp; Independent Builder</div>
+          <div class="identity-sub">Kolkata, India &bull; MediaRadar QA &bull; Systems, Stories &amp; Account Piloting</div>
         </div>
         <div class="hero-actions">
-          <a href="#services" class="btn-gold-sm">Hire For Projects</a>
+          <a href="#story" class="btn-gold-sm">Read My Story</a>
+          <a href="#services" class="btn-silver-sm">Explore 9 Services</a>
           <a href="Aniket_Chatterjee_Resume.pdf" target="_blank" rel="noopener" class="btn-silver-sm">
             Resume PDF &darr;
-          </a>
-          <a href="https://wa.me/918276996265" target="_blank" rel="noopener" class="btn-silver-sm">
-            WhatsApp
           </a>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- CONTENT SURFACE -->
+  <!-- STORYTELLING CONTENT SURFACE -->
   <div class="main-surface">
 
-    <!-- 01 // FREELANCE SERVICES & PROJECT COMMISSIONS -->
-    <section class="section-block" id="services">
-      <div class="eyebrow reveal-up">01 // Available For Projects</div>
-      <h2 class="sec-title reveal-up">Systems, Websites &amp; Writing Built With QA Precision.</h2>
-      <p class="sec-desc reveal-up">
-        Combining enterprise Quality Analysis, self-taught workflow automation, and an English Honours background to build fast, practical digital assets for individuals and teams.
-      </p>
+    <!-- CHAPTER I // WHAT CLIENTS ACTUALLY CARE ABOUT (SCROLL-ILLUMINATED STORY) -->
+    <section class="section-block" id="story">
+      <div class="eyebrow reveal-up">Chapter 01 // Why People Actually Hire Me</div>
+      <h2 class="sec-title word-gen">Most projects don't fail from lack of ideas. They fail in the last two percent of detail.</h2>
 
-      <div class="services-grid">
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">01 / WEB</div>
-            <h3>Website &amp; GitHub Pages Building</h3>
-            <p>Custom animated portfolios, personal sites, and landing pages deployed on zero-monthly-cost GitHub Pages or Cloudflare.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">GitHub Pages</span>
-            <span class="tag">Interactive UI</span>
-            <span class="tag">Responsive</span>
-          </div>
+      <div class="manifesto-wrap reveal-up">
+        <p class="scroll-lit-paragraph" id="scrollManifesto">
+          When you hand someone your project—or your game account—you are really asking one question: will they care about the small things when nobody is watching? At MediaRadar, my entire career is built on catching the one percent error everyone else scrolled past, tracing its root cause, and building systems so it does not come back. Whether I am scripting a live dashboard, writing a guide, or piloting your gacha account through a limited-time event while you are buried in deadlines, I treat your work with the exact same obsession.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card reveal-up">
+          <div class="pillar-kicker">01 // Accuracy Under Pressure</div>
+          <h3>98–99%+ Precision Is My Baseline</h3>
+          <p>
+            Across US client data operations at DCG Data-Core and live attribution audits at MediaRadar, I maintained 98–99%+ accuracy while clearing workloads 20–30% ahead of deadline. You don't have to babysit my deliverables.
+          </p>
         </div>
 
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">02 / AUTOMATION</div>
-            <h3>Google Apps Script Workflows</h3>
-            <p>Custom Google Workspace scripts that eliminate repetitive manual tracking, automate alerts, and streamline team operations.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">Apps Script</span>
-            <span class="tag">Google Sheets</span>
-            <span class="tag">Workflows</span>
-          </div>
+        <div class="pillar-card reveal-up">
+          <div class="pillar-kicker">02 // Root-Cause Ownership</div>
+          <h3>I Don't Just Patch—I Build the Fix</h3>
+          <p>
+            When our team needed clearer quality visibility, I didn't wait for an engineering ticket. I self-taught Google Apps Script and AI prompting over a weekend and shipped a role-based QnT dashboard in roughly two days.
+          </p>
         </div>
 
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">03 / ANALYTICS</div>
-            <h3>Custom Dashboard Building</h3>
-            <p>Role-based quality, productivity, and operations dashboards built for instant clarity—modeled on real production QnT systems.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">Sheets / Excel</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">Role-Based</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">04 / SYSTEMS</div>
-            <h3>Template &amp; Tracker Design</h3>
-            <p>Clean, foolproof spreadsheet templates, audit trackers, and structured SOP layouts ready for immediate team adoption.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">Templates</span>
-            <span class="tag">XLOOKUP</span>
-            <span class="tag">Ops Systems</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">05 / CAREER</div>
-            <h3>Resume Building &amp; Positioning</h3>
-            <p>Sharp, impact-driven resumes that highlight measurable outcomes and authentic personality without generic filler.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">ATS-Ready</span>
-            <span class="tag">Copyediting</span>
-            <span class="tag">Layout</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">06 / DOCUMENTATION</div>
-            <h3>Content, SOP &amp; Technical Writing</h3>
-            <p>Crystal-clear Standard Operating Procedures (SOPs), Process Knowledge Articles (PKAs), tool guides, and structured web copy.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">SOPs &amp; PKAs</span>
-            <span class="tag">B.A. English</span>
-            <span class="tag">Clarity</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">07 / EDITORIAL</div>
-            <h3>Blog &amp; Article Writing</h3>
-            <p>Well-researched, engaging long-form blogs across technology, AI workflows, productivity systems, and digital culture.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">Long-Form</span>
-            <span class="tag">Research</span>
-            <span class="tag">Voice</span>
-          </div>
-        </div>
-
-        <div class="service-card reveal-up">
-          <div>
-            <div class="srv-num">08 / GAMING</div>
-            <h3>Game Guide &amp; Walkthrough Writing</h3>
-            <p>Frame-accurate boss pattern guides, Soulslike combat breakdowns, and branching-choice walkthroughs written by a dedicated grinder.</p>
-          </div>
-          <div class="tag-list">
-            <span class="tag gold">Soulslikes</span>
-            <span class="tag">Boss Guides</span>
-            <span class="tag">Branching Lore</span>
-          </div>
+        <div class="pillar-card reveal-up">
+          <div class="pillar-kicker">03 // Human Voice, Zero Fluff</div>
+          <h3>An English Honours Eye for Clarity</h3>
+          <p>
+            Trained in B.A. (Honours) English in Kolkata and battle-tested writing production SOPs and PKAs, I write copy, resumes, blogs, and game guides that read like a sharp human—not recycled filler.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 02 // RECOGNITION & AWARD CREDENTIAL -->
-    <section class="section-block" id="impact">
-      <div class="eyebrow reveal-up">02 // Proof of Execution</div>
-      <h2 class="sec-title reveal-up">Audited By Numbers. Backed By Recognition.</h2>
-      <p class="sec-desc reveal-up">
-        I don't just flag discrepancies—I trace root causes using 5-Whys and Pareto analysis, write the documentation, build the dashboard, and close the loop.
+    <!-- CHAPTER II // THE GRINDER'S CODE (SOULSLIKES + GACHA + STATIC DRAGON) -->
+    <section class="section-block" id="grind">
+      <div class="eyebrow reveal-up">Chapter 02 // The Grinder's Code</div>
+      <h2 class="sec-title word-gen">Trained by brutal boss patterns. Disciplined by daily resets.</h2>
+      <p class="sec-desc word-gen">
+        People sometimes separate how they play from how they work. For me, they come from the exact same muscle: patience, pattern recognition, and showing up every single day until mastery clicks.
       </p>
 
+      <div class="codex-card reveal-up" id="codexCard">
+        <div class="codex-story">
+          <p>
+            "In <span class="highlight">Sekiro</span>, button-mashing gets you humbled in three seconds. You win by watching every micro-tell, learning the rhythm behind the chaos, and parrying cleanly. In branching horror stories like <span class="highlight">Until Dawn</span> and <span class="highlight">Man of Medan</span>, one careless choice ten minutes ago costs a character everything later. That is literally how I audit data and build workflows: read the pattern, anticipate the edge case, and never make a sloppy call."
+          </p>
+          <p>
+            "And when I'm not breaking down Soulslike bosses, I live inside live-service Gacha worlds—min-maxing rotations and clearing endgame cycles in <span class="highlight">Genshin Impact</span>, <span class="highlight">Wuthering Waves</span>, and uncovering Victorian mysteries across Silvernia in <span class="highlight">Silver Palace</span>. I know firsthand how painful it feels when real-life work forces you to miss limited Primogems, Astrite, or event-exclusive rewards."
+          </p>
+
+          <div class="gacha-roster">
+            <span class="gacha-chip">Sekiro &amp; Soulslikes</span>
+            <span class="gacha-chip">Genshin Impact</span>
+            <span class="gacha-chip">Wuthering Waves</span>
+            <span class="gacha-chip">Silver Palace</span>
+            <span class="gacha-chip">Until Dawn / Man of Medan</span>
+          </div>
+        </div>
+
+        <!-- Static Dragon Crest (Strictly Still, No Movement) -->
+        <div class="dragon-showcase" id="dragonShowcase">
+          <img id="dragonEmblem" class="dragon-emblem" alt="Dragon Sigil" style="display:none;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER III // 9 COMMISSIONS & SERVICES ("WHAT I DO" + "WHY CHOOSE ME") -->
+    <section class="section-block" id="services">
+      <div class="eyebrow reveal-up">Chapter 03 // How I Can Help You</div>
+      <h2 class="sec-title word-gen">Nine ways to put my obsession to work for you.</h2>
+      <p class="sec-desc word-gen">
+        Every service below comes with a simple promise: I won't take on something just to bill hours. Here is what I handle—and the honest reason why clients and players trust me with it.
+      </p>
+
+      <!-- Interactive Category Filter -->
+      <div class="filter-bar reveal-up" role="tablist" aria-label="Filter Services">
+        <button type="button" class="filter-btn active" data-filter="all">All 9 Commissions</button>
+        <button type="button" class="filter-btn" data-filter="gaming">Gaming &amp; Gacha Piloting</button>
+        <button type="button" class="filter-btn" data-filter="systems">Web, Scripts &amp; Dashboards</button>
+        <button type="button" class="filter-btn" data-filter="writing">Writing, SOPs &amp; Resumes</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+
+        <!-- 01: GACHA ACCOUNT PILOTING (FEATURED NEW SERVICE) -->
+        <div class="service-card featured-pilot reveal-up" data-cat="gaming">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">01 / GACHA PILOTING</span>
+              <button type="button" class="srv-quick-link" data-pick="Gacha Account Piloting (Genshin / WuWa / Silver Palace)">Book Pilot &rarr;</button>
+            </div>
+            <h3>Gacha Account Piloting &amp; Limited-Event Rescue</h3>
+            <p class="srv-what">
+              Swamped with office deadlines, exams, or travel? I manually pilot your <strong>Genshin Impact</strong>, <strong>Wuthering Waves</strong>, or <strong>Silver Palace</strong> account—clearing Daily Commissions &amp; 100 Activity Points, burning Original Resin &amp; Waveplates efficiently, solving Silvernia detective cases, and completing expiring flagship events so you don't lose a single Primogem, Astrite, Simulation Shot, or limited reward.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Trust Me With Your Account</strong>
+              100% hand-played by an active grinder (zero bots, macros, or third-party scripts), strict respect for your saved pulls/banners unless instructed, and clean WhatsApp screenshot check-ins when tasks are done.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">Genshin Impact</span>
+            <span class="tag gold">Wuthering Waves</span>
+            <span class="tag gold">Silver Palace</span>
+            <span class="tag">Limited Events &amp; Dailies</span>
+          </div>
+        </div>
+
+        <!-- 02: GAME GUIDE WRITING -->
+        <div class="service-card reveal-up" data-cat="gaming writing">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">02 / GAMING EDITORIAL</span>
+              <button type="button" class="srv-quick-link" data-pick="Game Guide & Walkthrough Writing">Commission Guide &rarr;</button>
+            </div>
+            <h3>Game Guide &amp; Boss Walkthrough Writing</h3>
+            <p class="srv-what">
+              Frame-accurate Soulslike boss pattern guides, Resonator Echo &amp; Artifact build breakdowns, Silver Palace deduction walkthroughs, and branching-choice survival guides.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              Readers spot fake, AI-scraped game guides immediately. I actually test parry timings, team rotations, and dialogue branches firsthand—and explain them cleanly with an English Honours pen.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">Boss Patterns</span>
+            <span class="tag">Gacha Builds</span>
+            <span class="tag">Branching Walkthroughs</span>
+          </div>
+        </div>
+
+        <!-- 03: WEBSITE & GITHUB PAGES -->
+        <div class="service-card reveal-up" data-cat="systems">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">03 / WEB &amp; PORTFOLIOS</span>
+              <button type="button" class="srv-quick-link" data-pick="Website / GitHub Pages Build">Start Site &rarr;</button>
+            </div>
+            <h3>Website &amp; GitHub Pages Building</h3>
+            <p class="srv-what">
+              Bespoke, animated personal portfolios, landing pages, and creator hubs hosted on $0/month GitHub Pages or Cloudflare—just like the interactive experience you are scrolling through right now.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              I audit every layout like a QA analyst across mobile, 1080p, and 2K displays—so you get custom storytelling and smooth motion without recurring monthly builder fees.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">GitHub Pages</span>
+            <span class="tag">Storytelling UI</span>
+            <span class="tag">Mobile &amp; 2K Tested</span>
+          </div>
+        </div>
+
+        <!-- 04: APPS SCRIPT AUTOMATION -->
+        <div class="service-card reveal-up" data-cat="systems">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">04 / AUTOMATION</span>
+              <button type="button" class="srv-quick-link" data-pick="Google Apps Script Workflow Automation">Automate Sheet &rarr;</button>
+            </div>
+            <h3>Google Apps Script Workflows</h3>
+            <p class="srv-what">
+              Custom Google Sheets automations that auto-route data, generate role-filtered views, trigger status summaries, and eliminate hours of copy-paste busywork.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              I build scripts from inside real operations—meaning edge cases, accidental user edits, and permission boundaries are thought through before handoff.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">Apps Script</span>
+            <span class="tag">Google Workspace</span>
+            <span class="tag">Zero Manual Drag</span>
+          </div>
+        </div>
+
+        <!-- 05: DASHBOARD BUILDING -->
+        <div class="service-card reveal-up" data-cat="systems">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">05 / ANALYTICS</span>
+              <button type="button" class="srv-quick-link" data-pick="Custom Dashboard Building (Sheets / Excel / Power BI)">Build Dashboard &rarr;</button>
+            </div>
+            <h3>Custom Dashboard Building</h3>
+            <p class="srv-what">
+              Role-based quality, attendance, productivity, and KPI dashboards in Google Sheets, Excel, or Power BI that turn raw rows into immediate decisions.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              My self-initiated QnT dashboard at MediaRadar helped earn the Raise the Bar Award—because it showed leads and associates exactly what to fix, not noisy vanity charts.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">Role-Based Views</span>
+            <span class="tag">Sheets &amp; Excel</span>
+            <span class="tag">Power BI</span>
+          </div>
+        </div>
+
+        <!-- 06: TEMPLATE DESIGN -->
+        <div class="service-card reveal-up" data-cat="systems">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">06 / OPS TEMPLATES</span>
+              <button type="button" class="srv-quick-link" data-pick="Custom Spreadsheet Template / Tracker Design">Request Template &rarr;</button>
+            </div>
+            <h3>Template &amp; Tracker Design</h3>
+            <p class="srv-what">
+              Clean, locked-down audit sheets, project trackers, XLOOKUP reporting templates, and personal productivity systems ready for teams to use on Day 1.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              Having audited hundreds of records weekly, I know every way a shared spreadsheet usually gets broken—and I build guardrails right into the formulas.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">XLOOKUP Logic</span>
+            <span class="tag">Audit Trackers</span>
+            <span class="tag">Error-Proofed</span>
+          </div>
+        </div>
+
+        <!-- 07: RESUME BUILDING -->
+        <div class="service-card reveal-up" data-cat="writing">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">07 / CAREER POSITIONING</span>
+              <button type="button" class="srv-quick-link" data-pick="Resume Building & Career Positioning">Upgrade Resume &rarr;</button>
+            </div>
+            <h3>Resume Building &amp; Positioning</h3>
+            <p class="srv-what">
+              Sharp, ATS-clean resumes that translate everyday responsibilities into concrete metrics, ownership stories, and memorable human identity.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              Most resumes sound like copy-pasted job descriptions. I interview your actual wins and rewrite them so hiring managers see proof and personality in six seconds.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">ATS-Clean</span>
+            <span class="tag">Impact Metrics</span>
+            <span class="tag">Authentic Voice</span>
+          </div>
+        </div>
+
+        <!-- 08: SOP & CONTENT WRITING -->
+        <div class="service-card reveal-up" data-cat="writing">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">08 / DOCUMENTATION</span>
+              <button type="button" class="srv-quick-link" data-pick="SOP, Technical Documentation & Content Writing">Start Docs &rarr;</button>
+            </div>
+            <h3>Content, SOP &amp; Technical Writing</h3>
+            <p class="srv-what">
+              Step-by-step Standard Operating Procedures (SOPs), Process Knowledge Articles (PKAs), onboarding tool guides, and structured website copy.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              I write production SOPs and PKAs used by real operations teams to close audit gaps and train associates—structured so nobody has to ask "what does step 4 mean?"
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">SOPs &amp; PKAs</span>
+            <span class="tag">Onboarding Guides</span>
+            <span class="tag">Web Copy</span>
+          </div>
+        </div>
+
+        <!-- 09: BLOG WRITING -->
+        <div class="service-card reveal-up" data-cat="writing">
+          <div>
+            <div class="srv-top">
+              <span class="srv-num">09 / LONG-FORM BLOGS</span>
+              <button type="button" class="srv-quick-link" data-pick="Blog & Long-Form Article Writing">Commission Blog &rarr;</button>
+            </div>
+            <h3>Blog &amp; Article Writing</h3>
+            <p class="srv-what">
+              Deeply researched, engaging articles on AI workflows, productivity systems, quality operations, gaming culture, and digital tools.
+            </p>
+            <div class="why-me-box">
+              <strong>Why Choose Me</strong>
+              An English Honours foundation paired with real tech-ops literacy means every post has narrative flow, verified facts, and a point of view worth reading to the end.
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag gold">B.A. (Hons) English</span>
+            <span class="tag">Deep Research</span>
+            <span class="tag">Reader Retention</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CHAPTER IV // PROOF ON THE RECORD (AWARD MODAL ONLY + TIMELINE) -->
+    <section class="section-block" id="proof">
+      <div class="eyebrow reveal-up">Chapter 04 // Proof On The Record</div>
+      <h2 class="sec-title word-gen">Backed by enterprise audits, rapid promotions, and real recognition.</h2>
+      <p class="sec-desc word-gen">
+        Claims are easy to type on a dark background. Here is the verified operational record behind everything you just read.
+      </p>
+
+      <!-- Award Banner: Clean Button Only (NO small square PNG thumbnail beside button) -->
       <div class="award-banner reveal-up">
         <div>
           <span class="award-badge">Achievement Unlocked &bull; MediaRadar</span>
           <h3>Raise the Bar Award Winner</h3>
           <p>
-            <em>"Innovating for Quality, Lifting the Whole Team"</em> — Awarded for self-teaching Apps Script to ship a role-based QnT dashboard in ~2 days, taking independent ownership of critical onshore workflows, exceeding every audit sample target, and mentoring associates.
+            <em>"Innovating for Quality, Lifting the Whole Team"</em> — Recognized for self-teaching Apps Script to ship a role-based QnT dashboard in ~2 days, taking independent ownership of critical onshore workflows, exceeding personal audit targets, and mentoring teammates outside scheduled hours.
           </p>
         </div>
-        <div class="award-cta-wrap">
-          <img id="awardThumb" class="award-thumb" alt="Raise the Bar Award Preview" title="Click to view full credential" />
+        <div>
           <button type="button" id="openAwardBtn" class="btn-gold-sm">
             View Full Credentials &nearr;
           </button>
@@ -1170,23 +1582,17 @@
         </div>
         <div class="metric-card reveal-up">
           <div class="metric-val">~2 Days</div>
-          <div class="metric-lbl">Self-Taught &amp; Built Role-Based QnT Dashboard</div>
+          <div class="metric-lbl">Self-Taught &amp; Shipped QnT Dashboard</div>
         </div>
         <div class="metric-card reveal-up">
-          <div class="metric-val">20–30%</div>
-          <div class="metric-lbl">Ahead-of-Deadline Assignment Delivery</div>
+          <div class="metric-val">Day 3</div>
+          <div class="metric-lbl">Entered Live Production (Skipped Refresher)</div>
         </div>
         <div class="metric-card reveal-up">
           <div class="metric-val">+30%</div>
-          <div class="metric-lbl">Productivity Gain via AI &amp; Workflow Tooling</div>
+          <div class="metric-lbl">Throughput Lift via AI &amp; Workflow Tooling</div>
         </div>
       </div>
-    </section>
-
-    <!-- 03 // EXPERIENCE & ARSENAL -->
-    <section class="section-block" id="experience">
-      <div class="eyebrow reveal-up">03 // Career &amp; Arsenal</div>
-      <h2 class="sec-title reveal-up">Experience, Tooling &amp; Academic Foundation.</h2>
 
       <div class="exp-layout">
         <div class="timeline">
@@ -1195,10 +1601,10 @@
             <div class="tl-role">Quality Analyst</div>
             <div class="tl-org">MediaRadar &bull; Content &amp; Data Operations</div>
             <ul class="tl-bullets">
-              <li>Run full audit &rarr; coaching &rarr; re-audit loops to closure using 5-Whys and Pareto root-cause analysis while exceeding every personal sample target.</li>
+              <li>Drive the full audit &rarr; coaching &rarr; re-audit loop to closure using 5-Whys and Pareto analysis while consistently exceeding required audit sample targets.</li>
               <li>Self-taught AI prompting, Google Sheets, and Apps Script to build a role-based QnT dashboard in roughly two days.</li>
-              <li>Owned three critical onshore workflows (Team Detroit closeout, Jira/MSMQ tickets, Broadcast Day monitoring), reaching full independence on Team Detroit within one week.</li>
-              <li>Designed an approach for complex revenue-industry creatives that cut backlog and turnaround time; authored &amp; updated SOPs and PKAs.</li>
+              <li>Took ownership of three critical onshore workflows (Team Detroit closeout, Jira/MSMQ tickets, Broadcast Day monitoring), reaching full independence on Team Detroit within one week.</li>
+              <li>Proposed a streamlined workflow for complex revenue-industry creatives that reduced backlog and turnaround time; author &amp; maintain SOPs and PKAs.</li>
             </ul>
           </div>
 
@@ -1207,8 +1613,8 @@
             <div class="tl-role">Data Associate</div>
             <div class="tl-org">MediaRadar &bull; Remote (Promoted to Quality Analyst)</div>
             <ul class="tl-bullets">
-              <li>Entered live production on Day 3 at 98%+ accuracy; selected from Kolkata to represent the C&amp;D team at the Onshore Stakeholder Meeting in Vadodara.</li>
-              <li>Authored SOPs, tool guides, and PKAs while leading peer refresher training sessions.</li>
+              <li>Moved into live production on Day 3 at 98%+ accuracy; selected from Kolkata to represent the C&amp;D team at the Onshore Stakeholder Meeting in Vadodara.</li>
+              <li>Authored SOPs, tool guides, and PKAs while running peer refresher sessions to close team skill gaps.</li>
             </ul>
           </div>
 
@@ -1217,8 +1623,8 @@
             <div class="tl-role">Project Associate</div>
             <div class="tl-org">DCG Data-Core Systems India Pvt Ltd &bull; Remote</div>
             <ul class="tl-bullets">
-              <li>Processed 300+ weekly records at 99%+ accuracy for US clients, delivering assignments 20–30% ahead of schedule.</li>
-              <li>Leveraged AI-assisted workflows to boost personal throughput by 30% and separated true defects from judgment calls.</li>
+              <li>Processed 300+ weekly records at 99%+ accuracy for US clients, delivering 100% of assignments 20–30% ahead of deadline.</li>
+              <li>Applied AI-assisted optimizations to raise personal productivity by 30% while separating genuine defects from acceptable judgment calls.</li>
             </ul>
           </div>
 
@@ -1227,7 +1633,7 @@
             <div class="tl-role">Private Tutor (Arts &amp; Languages)</div>
             <div class="tl-org">Self-Employed &bull; Kolkata</div>
             <ul class="tl-bullets">
-              <li>Mentored 25+ students (Classes 1–8) across English and Bengali medium with structured feedback and strong academic gains.</li>
+              <li>Mentored 25+ students (Classes 1–8) across English and Bengali medium with structured evaluations and actionable feedback.</li>
             </ul>
           </div>
         </div>
@@ -1243,7 +1649,7 @@
               <span class="tag">Power BI (Basic)</span>
               <span class="tag">SQL (Basic)</span>
               <span class="tag">AI Prompting</span>
-              <span class="tag">Custom Dashboards</span>
+              <span class="tag">Role-Based Dashboards</span>
             </div>
           </div>
 
@@ -1255,13 +1661,13 @@
               <span class="tag">Pareto Analysis</span>
               <span class="tag">Jira / MSMQ Tickets</span>
               <span class="tag">SOP &amp; PKA Writing</span>
-              <span class="tag">Calibration &amp; Mentoring</span>
+              <span class="tag">Calibration &amp; Coaching</span>
             </div>
           </div>
 
           <div class="arsenal-box reveal-up">
             <h4>Education &amp; Certifications</h4>
-            <p style="font-size: 0.92rem; color: #fff; font-weight: 600; margin-bottom: 4px;">
+            <p style="font-family: var(--font-heading); font-size: 0.96rem; color: #fff; font-weight: 600; margin-bottom: 4px;">
               B.A. (Honours) in English
             </p>
             <p style="font-size: 0.82rem; color: var(--silver-mid); margin-bottom: 14px;">
@@ -1286,37 +1692,45 @@
       </div>
     </section>
 
-    <!-- 04 // THE GAMER'S GRIND + DRAGON.PNG EMBLEM -->
-    <section class="section-block" id="philosophy">
-      <div class="eyebrow reveal-up">04 // Operating Mindset</div>
-      <h2 class="sec-title reveal-up">The Gamer's Grind: Pattern Recognition Meets Quality.</h2>
+    <!-- CHAPTER V // INTERACTIVE BRIEF DISPATCH & DIRECT CONTACT -->
+    <section class="section-block" id="contact">
+      <div class="eyebrow reveal-up">Chapter 05 // Let's Talk</div>
+      <h2 class="sec-title word-gen">Need a system built, a story written, or your dailies rescued?</h2>
+      <p class="sec-desc word-gen">
+        Pick what you need below to launch a pre-filled WhatsApp or Email message straight to me—or use any direct channel underneath.
+      </p>
 
-      <div class="codex-card reveal-up" id="codexCard">
-        <img id="dragonWatermark" class="codex-watermark" alt="" style="display:none;" />
+      <!-- Interactive 1-Click Commission / Piloting Dispatch -->
+      <div class="dispatch-panel reveal-up">
+        <div class="dispatch-title">Quick Project &amp; Piloting Dispatch</div>
+        <div class="dispatch-sub">Select a service, add an optional note (like your timeline or game server), and send in one click.</div>
+        <div class="dispatch-controls">
+          <select id="servicePicker" class="dispatch-select" aria-label="Select a Service">
+            <option value="Gacha Account Piloting (Genshin / WuWa / Silver Palace)">Gacha Account Piloting (Genshin / WuWa / Silver Palace)</option>
+            <option value="Website / GitHub Pages Build">Website &amp; GitHub Pages Building</option>
+            <option value="Google Apps Script Workflow Automation">Google Apps Script Workflow Automation</option>
+            <option value="Custom Dashboard Building (Sheets / Excel / Power BI)">Custom Dashboard Building</option>
+            <option value="Custom Spreadsheet Template / Tracker Design">Template &amp; Tracker Design</option>
+            <option value="Resume Building & Career Positioning">Resume Building &amp; Positioning</option>
+            <option value="SOP, Technical Documentation & Content Writing">Content, SOP &amp; Technical Writing</option>
+            <option value="Blog & Long-Form Article Writing">Blog &amp; Long-Form Article Writing</option>
+            <option value="Game Guide & Walkthrough Writing">Game Guide &amp; Walkthrough Writing</option>
+          </select>
 
-        <p class="codex-quote">
-          "I treat work like a high-stakes game—in the best sense possible. Years of grinding brutal Soulslikes like <span class="highlight">Sekiro</span> and choice-driven narratives like <span class="highlight">Until Dawn</span> and <span class="highlight">Man of Medan</span> taught me one rule: <span class="highlight">you win by reading the pattern</span>. Watch every tell, trace the root cause behind a mistake, and get sharper on every attempt. Whether I'm auditing complex data workflows, scripting an automated dashboard, or writing a boss guide, I bring full focus—and level up the team around me."
-        </p>
+          <input type="text" id="customNote" class="dispatch-input" placeholder="Optional note (e.g. 'WuWa event piloting this week' or 'Team tracker dashboard')" />
 
-        <div class="dragon-showcase" id="dragonShowcase">
-          <img id="dragonEmblem" class="dragon-emblem" alt="Dragon Crest" style="display:none;" />
+          <div class="dispatch-btns">
+            <button type="button" id="sendWaBrief" class="btn-gold-sm">WhatsApp Me &nearr;</button>
+            <button type="button" id="sendMailBrief" class="btn-silver-sm">Email Brief &nearr;</button>
+          </div>
         </div>
       </div>
-    </section>
-
-    <!-- 05 // DIRECT CONTACT HUB -->
-    <section class="section-block" id="contact">
-      <div class="eyebrow reveal-up">05 // Start A Conversation</div>
-      <h2 class="sec-title reveal-up">Let's Build Your Next Site, Dashboard, or Content System.</h2>
-      <p class="sec-desc reveal-up">
-        Reach out directly on WhatsApp, LinkedIn, phone, or email for freelance projects, dashboard builds, writing commissions, or full-time collaborations.
-      </p>
 
       <div class="contact-grid">
         <a href="https://wa.me/918276996265" target="_blank" rel="noopener" class="contact-tile reveal-up">
           <span class="c-label">WhatsApp</span>
           <span class="c-val">+91 8276996265</span>
-          <span class="c-action">Chat on WhatsApp &nearr;</span>
+          <span class="c-action">Fastest response &nearr;</span>
         </a>
 
         <a href="tel:+918697095093" class="contact-tile reveal-up">
@@ -1334,7 +1748,7 @@
         <a href="mailto:aniket7403@gmail.com" class="contact-tile reveal-up">
           <span class="c-label">Email</span>
           <span class="c-val">aniket7403@gmail.com</span>
-          <span class="c-action">Send an email &nearr;</span>
+          <span class="c-action">Send direct mail &nearr;</span>
         </a>
 
         <a href="Aniket_Chatterjee_Resume.pdf" target="_blank" rel="noopener" class="contact-tile reveal-up" style="border-color: var(--gold-line);">
@@ -1346,11 +1760,11 @@
     </section>
 
     <footer>
-      &copy; 2026 <span>Aniket Chatterjee</span> &bull; Crafted with Silver Precision &amp; Gold Detail in Kolkata, India.
+      &copy; 2026 <span>Aniket Chatterjee</span> &bull; Precision Systems, Honest Storytelling &amp; Dedicated Grinding from Kolkata, India.
     </footer>
   </div>
 
-  <!-- AWARD CREDENTIAL LIGHTBOX MODAL (FOR award.png) -->
+  <!-- AWARD CREDENTIAL LIGHTBOX MODAL (award.png ONLY displays here when button is clicked) -->
   <div class="modal-backdrop" id="awardModal" role="dialog" aria-modal="true" aria-label="Raise the Bar Award Credential">
     <div class="modal-box">
       <div class="modal-header">
@@ -1374,8 +1788,7 @@
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
       /* ----------------------------------------------------------
-         HELPER: SMART MULTI-CASE IMAGE LOADER FOR GITHUB PAGES
-         (Handles Linux case-sensitivity like .png vs .PNG or .jpg)
+         HELPER: CASE-SAFE IMAGE LOADER FOR GITHUB PAGES
       ---------------------------------------------------------- */
       function probeImage(candidates, onFound, onMissing) {
         let idx = 0;
@@ -1386,9 +1799,7 @@
           }
           const src = candidates[idx++];
           const testImg = new Image();
-          testImg.onload = function () {
-            onFound(testImg, src);
-          };
+          testImg.onload = function () { onFound(testImg, src); };
           testImg.onerror = tryNext;
           testImg.src = src;
         }
@@ -1402,36 +1813,28 @@
       function ensureVideoPlays() {
         if (!bgVideo) return;
         bgVideo.muted = true;
-        const playPromise = bgVideo.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () {
-            // Will retry automatically on first touch/click if browser power-saver paused it
-          });
-        }
+        const p = bgVideo.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
       }
       ensureVideoPlays();
       window.addEventListener("click", ensureVideoPlays, { once: true });
       window.addEventListener("touchstart", ensureVideoPlays, { once: true });
 
-      // Hide broken video frame cleanly if no video file exists
       if (bgVideo) {
         const sources = bgVideo.querySelectorAll("source");
-        let failedSources = 0;
+        let failed = 0;
         sources.forEach(function (s) {
           s.addEventListener("error", function () {
-            failedSources++;
-            if (failedSources >= sources.length) {
-              bgVideo.style.display = "none";
-            }
+            failed++;
+            if (failed >= sources.length) bgVideo.style.display = "none";
           });
         });
       }
 
       /* ----------------------------------------------------------
-         2. AUTO-LOAD DRAGON.PNG & AWARD.PNG
+         2. STATIC DRAGON CREST & MODAL-ONLY AWARD CREDENTIAL
       ---------------------------------------------------------- */
       const dragonEmblem = document.getElementById("dragonEmblem");
-      const dragonWatermark = document.getElementById("dragonWatermark");
       const codexCard = document.getElementById("codexCard");
       const dragonShowcase = document.getElementById("dragonShowcase");
 
@@ -1440,8 +1843,6 @@
         function (_img, validSrc) {
           dragonEmblem.src = validSrc;
           dragonEmblem.style.display = "block";
-          dragonWatermark.src = validSrc;
-          dragonWatermark.style.display = "block";
         },
         function () {
           codexCard.classList.add("no-dragon");
@@ -1449,10 +1850,9 @@
         }
       );
 
-      // Award Modal & Thumbnail
+      // Award Modal ONLY (No exterior thumbnail)
       const awardModal = document.getElementById("awardModal");
       const awardModalImg = document.getElementById("awardModalImg");
-      const awardThumb = document.getElementById("awardThumb");
       const awardFullLink = document.getElementById("awardFullLink");
       const awardFallbackMsg = document.getElementById("awardFallbackMsg");
       const openAwardBtn = document.getElementById("openAwardBtn");
@@ -1464,8 +1864,6 @@
           awardModalImg.src = validSrc;
           awardModalImg.style.display = "inline-block";
           awardFallbackMsg.style.display = "none";
-          awardThumb.src = validSrc;
-          awardThumb.style.display = "block";
           awardFullLink.href = validSrc;
         },
         function () {
@@ -1479,7 +1877,6 @@
       function closeAwardModal() { awardModal.classList.remove("open"); }
 
       openAwardBtn.addEventListener("click", openAwardModal);
-      awardThumb.addEventListener("click", openAwardModal);
       closeAwardBtn.addEventListener("click", closeAwardModal);
       awardModal.addEventListener("click", function (e) {
         if (e.target === awardModal) closeAwardModal();
@@ -1489,7 +1886,122 @@
       });
 
       /* ----------------------------------------------------------
-         3. MOBILE DRAWER MENU
+         3. WORD-BY-WORD GENERATION & SCROLL-LIT MANIFESTO ENGINE
+      ---------------------------------------------------------- */
+      // A) Split .word-gen headings & story leads into word tokens
+      document.querySelectorAll(".word-gen").forEach(function (el) {
+        const rawText = el.textContent.trim().replace(/\s+/g, " ");
+        const words = rawText.split(" ");
+        el.textContent = "";
+        words.forEach(function (word, idx) {
+          const span = document.createElement("span");
+          span.className = "w-tok";
+          span.style.setProperty("--w-delay", Math.min(idx * 34, 680) + "ms");
+          span.textContent = word;
+          el.appendChild(span);
+          if (idx < words.length - 1) {
+            el.appendChild(document.createTextNode(" "));
+          }
+        });
+      });
+
+      // B) Split #scrollManifesto into scroll-illuminated words
+      const manifestoEl = document.getElementById("scrollManifesto");
+      const goldKeywords = new Set([
+        "small", "things", "watching?", "one", "percent", "error",
+        "root", "cause,", "systems", "dashboard,", "guide,",
+        "piloting", "gacha", "account", "limited-time", "event", "obsession."
+      ]);
+      const litWordSpans = [];
+
+      if (manifestoEl) {
+        const mWords = manifestoEl.textContent.trim().replace(/\s+/g, " ").split(" ");
+        manifestoEl.textContent = "";
+        mWords.forEach(function (w, i) {
+          const s = document.createElement("span");
+          s.className = "lit-word" + (goldKeywords.has(w.toLowerCase()) ? " gold-key" : "");
+          s.textContent = w;
+          manifestoEl.appendChild(s);
+          litWordSpans.push(s);
+          if (i < mWords.length - 1) manifestoEl.appendChild(document.createTextNode(" "));
+        });
+      }
+
+      function updateManifestoIllumination() {
+        if (!manifestoEl || !litWordSpans.length) return;
+        const rect = manifestoEl.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // Start lighting words when top enters 85% of viewport; finish by 32%
+        const startY = vh * 0.86;
+        const endY = vh * 0.24;
+        const progress = Math.max(0, Math.min(1, (startY - rect.top) / (startY - endY)));
+        const activeCount = Math.floor(progress * litWordSpans.length);
+
+        for (let i = 0; i < litWordSpans.length; i++) {
+          if (i <= activeCount) {
+            litWordSpans[i].classList.add("lit");
+          } else {
+            litWordSpans[i].classList.remove("lit");
+          }
+        }
+      }
+
+      /* ----------------------------------------------------------
+         4. INTERACTIVE SERVICE FILTER & 1-CLICK BRIEF DISPATCH
+      ---------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const serviceCards = document.querySelectorAll(".service-card");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const cat = btn.getAttribute("data-filter");
+
+          serviceCards.forEach(function (card) {
+            const cardCats = (card.getAttribute("data-cat") || "").split(" ");
+            if (cat === "all" || cardCats.indexOf(cat) !== -1) {
+              card.classList.remove("hidden-card");
+            } else {
+              card.classList.add("hidden-card");
+            }
+          });
+        });
+      });
+
+      const servicePicker = document.getElementById("servicePicker");
+      const customNote = document.getElementById("customNote");
+
+      document.querySelectorAll(".srv-quick-link").forEach(function (qBtn) {
+        qBtn.addEventListener("click", function () {
+          const val = qBtn.getAttribute("data-pick");
+          if (servicePicker && val) servicePicker.value = val;
+          const contactSec = document.getElementById("contact");
+          if (contactSec) contactSec.scrollIntoView({ behavior: "smooth" });
+          setTimeout(function () { if (customNote) customNote.focus(); }, 650);
+        });
+      });
+
+      function buildBriefMessage() {
+        const topic = servicePicker ? servicePicker.value : "Project Inquiry";
+        const note = customNote && customNote.value.trim() ? " — Details: " + customNote.value.trim() : "";
+        return "Hi Aniket! I checked out your portfolio and want to discuss: " + topic + note;
+      }
+
+      document.getElementById("sendWaBrief").addEventListener("click", function () {
+        const msg = encodeURIComponent(buildBriefMessage());
+        window.open("https://wa.me/918276996265?text=" + msg, "_blank", "noopener");
+      });
+
+      document.getElementById("sendMailBrief").addEventListener("click", function () {
+        const topic = servicePicker ? servicePicker.value : "Project Inquiry";
+        const subject = encodeURIComponent("Portfolio Inquiry: " + topic);
+        const body = encodeURIComponent(buildBriefMessage());
+        window.location.href = "mailto:aniket7403@gmail.com?subject=" + subject + "&body=" + body;
+      });
+
+      /* ----------------------------------------------------------
+         5. MOBILE MENU DRAWER
       ---------------------------------------------------------- */
       const menuToggle = document.getElementById("menuToggle");
       const mobileDrawer = document.getElementById("mobileDrawer");
@@ -1505,8 +2017,7 @@
       });
 
       /* ----------------------------------------------------------
-         4. ZERO-DEPENDENCY EXECUTIVE INTRO ANIMATION
-            Scanline -> "ANIKET" -> Cipher Decode "PORTFOLIO"
+         6. HERO CIPHER INTRO ("ANIKET" -> "PORTFOLIO")
       ---------------------------------------------------------- */
       const titleEl = document.getElementById("mainTitle");
       const scanLine = document.getElementById("scanLine");
@@ -1520,7 +2031,6 @@
       const glyphs = "ΛΠΣΔ01/X#";
       const cells = [];
 
-      // Replace fallback text with animated character slots
       titleEl.textContent = "";
       for (let i = 0; i < maxSlots; i++) {
         const span = document.createElement("span");
@@ -1539,29 +2049,23 @@
       async function runIntroSequence() {
         try {
           scanLine.classList.add("active");
-          await sleep(160);
+          await sleep(150);
 
-          // Staggered masked rise of "ANIKET"
           for (let i = 0; i < startWord.length; i++) {
             cells[i].classList.add("visible");
             await sleep(45);
           }
 
-          await sleep(280);
+          await sleep(260);
           scanLine.classList.remove("active");
 
-          // Left-to-right executive cipher decode into "PORTFOLIO"
           for (let i = 0; i < maxSlots; i++) {
             const cell = cells[i];
             const targetChar = finalWord[i] || "";
             cell.classList.add("visible", "cipher-gold");
 
-            setTimeout(function () {
-              cell.textContent = glyphs[(i + 1) % glyphs.length];
-            }, 35);
-            setTimeout(function () {
-              cell.textContent = glyphs[(i + 4) % glyphs.length];
-            }, 75);
+            setTimeout(function () { cell.textContent = glyphs[(i + 1) % glyphs.length]; }, 35);
+            setTimeout(function () { cell.textContent = glyphs[(i + 4) % glyphs.length]; }, 75);
             setTimeout(function () {
               cell.textContent = targetChar;
               cell.classList.remove("cipher-gold");
@@ -1570,11 +2074,10 @@
             await sleep(48);
           }
 
-          await sleep(140);
+          await sleep(130);
           revealAllHeroUI();
           triggerPortraitConvergence();
         } catch (err) {
-          // Fail-safe fallback so screen is NEVER blank
           cells.forEach(function (c, idx) {
             c.textContent = finalWord[idx] || "";
             c.classList.add("visible");
@@ -1585,7 +2088,6 @@
         }
       }
 
-      // Hard Watchdog: Guarantees hero is visible within 2.8 seconds no matter what
       setTimeout(function () {
         cells.forEach(function (c, idx) {
           if (!c.textContent) c.textContent = finalWord[idx] || "";
@@ -1596,9 +2098,7 @@
       }, 2800);
 
       /* ----------------------------------------------------------
-         5. PURE-SILVER PARTICLE PORTRAIT ENGINE (portrait.png)
-            Handles Transparent PNGs + Dark Hair + Solid Backgrounds
-            + Natural Scroll Shatter & Rebuild
+         7. PURE-SILVER PARTICLE PORTRAIT ENGINE (portrait.png)
       ---------------------------------------------------------- */
       const canvas = document.getElementById("particleCanvas");
       const ctx = canvas.getContext("2d");
@@ -1689,7 +2189,6 @@
           data = offCtx.getImageData(0, 0, boxW, boxH).data;
         }
 
-        // Detect whether portrait has a transparent cutout background or solid background
         const c1 = data[3];
         const c2 = data[(boxW - 1) * 4 + 3];
         const hasTransparency = (c1 < 120 || c2 < 120);
@@ -1710,23 +2209,19 @@
 
             let keepPixel = false;
             if (hasTransparency) {
-              // Transparent PNG: keep dark hair, beard, and bright skin alike!
               keepPixel = alpha > 36;
             } else if (cornerLum > 220) {
-              // White background photo fallback: keep person pixels darker than white bg
               keepPixel = lum < 236;
             } else {
-              // Black/dark background photo: keep illuminated portrait pixels
               keepPixel = alpha > 40 && lum > 22;
             }
 
             if (keepPixel) {
               const tx = boxLeft + x;
               const ty = boxTopDoc + y;
-              // Boost dark hair/clothes slightly so full silhouette stays crisp in pure silver
               const norm = Math.max(0.18, lum / 255);
 
-              // 100% Pure Metallic Silver (Zero Gold in Portrait)
+              // Strictly Pure Silver Portrait Particles
               const sv = Math.min(255, Math.round(135 + norm * 120));
               const rCol = sv;
               const gCol = Math.min(255, sv + 3);
@@ -1762,7 +2257,6 @@
         targetIntroDisperse = 0;
       }
 
-      // Probe portrait.png across common extensions & cases
       probeImage(
         ["portrait.png", "Portrait.png", "portrait.PNG", "PORTRAIT.PNG", "portrait.webp", "portrait.jpg", "portrait.jpeg"],
         function (img) {
@@ -1775,7 +2269,6 @@
         }
       );
 
-      // Scroll Shatter (Scrolling Down) & Rebuild (Scrolling Up)
       function handleScroll() {
         const sy = window.scrollY || window.pageYOffset;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -1783,13 +2276,14 @@
 
         const shatterRange = window.innerHeight * 0.52;
         targetScrollShatter = Math.max(0, Math.min(1, sy / shatterRange));
+
+        updateManifestoIllumination();
       }
       window.addEventListener("scroll", handleScroll, { passive: true });
 
       function renderCanvas() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Smooth native damping for intro convergence & scroll shatter/rebuild
         if (portraitActive) {
           introDisperse += (targetIntroDisperse - introDisperse) * 0.065;
           if (introDisperse < 0.002) introDisperse = 0;
@@ -1797,7 +2291,6 @@
         smoothScrollShatter += (targetScrollShatter - smoothScrollShatter) * 0.12;
         const sy = window.scrollY || window.pageYOffset;
 
-        // Subtle pure-silver floating dust
         for (let i = 0; i < silverDust.length; i++) {
           const d = silverDust[i];
           d.x += d.vx;
@@ -1828,7 +2321,6 @@
             let gx = p.tx + dx * easeT - dy * p.drift * arc;
             let gy = baseViewY + dy * easeT + dx * p.drift * arc;
 
-            // Interactive cursor ripple when portrait is assembled
             if (easeT < 0.32) {
               const mx = mouse.x - p.x;
               const my = mouse.y - p.y;
@@ -1856,7 +2348,7 @@
       }
 
       /* ----------------------------------------------------------
-         6. NATIVE CURSOR & INTERSECTION-OBSERVER SCROLL REVEALS
+         8. PRECISION CURSOR & SCROLL REVEAL OBSERVER
       ---------------------------------------------------------- */
       const cursorDot = document.getElementById("cursorDot");
       const cursorRing = document.getElementById("cursorRing");
@@ -1868,7 +2360,7 @@
         cursorRing.style.top = e.clientY + "px";
       });
 
-      document.querySelectorAll("a, button, .service-card, .contact-tile, .award-thumb").forEach(function (el) {
+      document.querySelectorAll("a, button, select, input, .service-card, .contact-tile, .pillar-card").forEach(function (el) {
         el.addEventListener("mouseenter", function () { cursorRing.classList.add("active"); });
         el.addEventListener("mouseleave", function () { cursorRing.classList.remove("active"); });
       });
@@ -1881,13 +2373,13 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.14 });
 
-        document.querySelectorAll(".reveal-up").forEach(function (el) {
+        document.querySelectorAll(".reveal-up, .word-gen").forEach(function (el) {
           observer.observe(el);
         });
       } else {
-        document.querySelectorAll(".reveal-up").forEach(function (el) {
+        document.querySelectorAll(".reveal-up, .word-gen").forEach(function (el) {
           el.classList.add("in-view");
         });
       }
@@ -1901,6 +2393,7 @@
           canvas.height = window.innerHeight;
           initSilverDust();
           buildParticlesInAnchor();
+          updateManifestoIllumination();
         }, 160);
       });
 
@@ -1908,9 +2401,9 @@
       canvas.height = window.innerHeight;
       initSilverDust();
       buildParticlesInAnchor();
+      updateManifestoIllumination();
       requestAnimationFrame(renderCanvas);
 
-      // Start intro quickly without waiting indefinitely on external font servers
       if (document.readyState === "complete" || document.readyState === "interactive") {
         setTimeout(runIntroSequence, 120);
       } else {

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #030303;
+      color: #eaeaea;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      padding: 26px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
+    }
+    header.visible { opacity: 1; transform: translateY(0); }
+    .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 26px; flex-wrap: wrap; }
+    nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #ffffff; }
+
+    /* Hero & Particle Stage */
+    .hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 48%, #171717 0%, #040404 58%, #000000 100%);
+      overflow: hidden;
+    }
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Bouncing Intro Dot & Metallic Bar */
+    .intro-prop {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+    }
+    #bar {
+      width: 54px;
+      height: 14px;
+      background: linear-gradient(90deg, #ffffff, #7a7a7a);
+      border-radius: 2px;
+      opacity: 0;
+    }
+
+    /* Metallic Hero Title Group */
+    .title-wrap {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      transform: translateY(0px) scale(0.72);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 0 16px;
+    }
+    .title-wrap.settled {
+      transform: translateY(15vh) scale(1);
+    }
+    .metallic-title {
+      font-size: clamp(3rem, 11.2vw, 8.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 42%, #787878 88%, #b8b8b8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.75));
+      user-select: none;
+      min-height: 1em;
+    }
+
+    /* Subtitle Row Underneath PORTFOLIO */
+    .hero-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding: 0 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
+    }
+    .hero-sub.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .role-text {
+      font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+      color: #f0f0f0;
+    }
+    .role-text strong { font-weight: 700; }
+    .role-text em { font-style: italic; font-weight: 300; color: #cfcfcf; }
+    .contact-mini {
+      color: #cfcfcf;
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .contact-mini:hover { color: #ffffff; }
+
+    /* Portfolio Content Sections Below Hero */
+    section.content {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 96px 6%;
+      border-top: 1px solid #161616;
+    }
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #fff, #8d8d8d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { color: #b5b5b5; line-height: 1.75; max-width: 680px; font-size: 1.05rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 32px;
+    }
+    .card {
+      background: #0b0b0b;
+      border: 1px solid #1c1c1c;
+      border-radius: 14px;
+      padding: 26px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover { border-color: #3a3a3a; transform: translateY(-4px); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: #fff; }
+    .card p { color: #9c9c9c; font-size: 0.94rem; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      nav { gap: 14px; }
+      nav a { font-size: 0.68rem; }
+      .title-wrap.settled { transform: translateY(18vh) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <a href="#home" class="brand" id="brandName">YOUR FULL NAME</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Service</a>
+      <a href="#projects">Project</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="hero" id="home">
+    <canvas id="particleCanvas"></canvas>
+    <div id="dot" class="intro-prop"></div>
+    <div id="bar" class="intro-prop"></div>
+
+    <div class="title-wrap" id="titleWrap">
+      <h1 class="metallic-title" id="mainTitle"></h1>
+      <div class="hero-sub" id="heroSub">
+        <div class="role-text">
+          <strong id="roleBold">Creative</strong> <em id="roleItalic">Developer</em>
+        </div>
+        <a href="#contact" class="contact-mini">+ &nbsp;Contact</a>
+      </div>
+    </div>
+  </main>
+
+  <section class="content" id="about">
+    <div class="section-tag">About</div>
+    <h2>Building clean ideas that work.</h2>
+    <p class="lead">
+      Replace this paragraph with a short 2–3 sentence introduction about who you are, what kind of work or projects you focus on, and the value you bring to clients or teams.
+    </p>
+  </section>
+
+  <section class="content" id="services">
+    <div class="section-tag">Services</div>
+    <h2>What I Do</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Service One</h3>
+        <p>Describe your primary skill, service, or specialty here in one or two clear sentences.</p>
+      </div>
+      <div class="card">
+        <h3>Service Two</h3>
+        <p>Describe a second skill, workflow, or offering that clients or employers look for.</p>
+      </div>
+      <div class="card">
+        <h3>Service Three</h3>
+        <p>Highlight another strength—such as productivity tools, design, operations, or analytics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="projects">
+    <div class="section-tag">Projects</div>
+    <h2>Selected Work</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Team Productivity Tracker</h3>
+        <p>A 50-person attendance and task-tracking web application with live shift timers and CSV reporting.</p>
+      </div>
+      <div class="card">
+        <h3>Project Two</h3>
+        <p>Add a short summary of another project, case study, or achievement you want to showcase.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="contact">
+    <div class="section-tag">Contact</div>
+    <h2>Let's Work Together</h2>
+    <p class="lead">Have a project or role in mind? Reach out directly by email.</p>
+    <a id="emailBtn" href="mailto:you@example.com" class="btn">Get in Touch</a>
+  </section>
+
+  <script>
+    /* ==========================================================
+       EDIT YOUR DETAILS HERE (Keep the quotation marks!)
+    ========================================================== */
+    const CONFIG = {
+      firstName: "ANIKET",          // Reveals first, then morphs into PORTFOLIO
+      fullName: "ANIKET CHATTERJEE",     // Top-left navigation name
+      roleBold: "Creative",           // Bold word under PORTFOLIO
+      roleItalic: "Portfolio",        // Italic word under PORTFOLIO
+      email: "aniket7403@gmail.com",       // Your contact email
+      photoFile: "portrait.png"       // Your background-removed portrait file
+    };
+    /* ======================================================== */
+
+    document.getElementById("brandName").textContent = CONFIG.fullName;
+    document.getElementById("roleBold").textContent = CONFIG.roleBold;
+    document.getElementById("roleItalic").textContent = CONFIG.roleItalic;
+    document.getElementById("emailBtn").href = "mailto:" + CONFIG.email;
+    document.title = CONFIG.fullName + " — Portfolio";
+
+    const titleEl = document.getElementById("mainTitle");
+    const titleWrap = document.getElementById("titleWrap");
+    const heroSub = document.getElementById("heroSub");
+    const navbar = document.getElementById("navbar");
+    const dot = document.getElementById("dot");
+    const bar = document.getElementById("bar");
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    /* Stage 1–3: Bouncing Dot -> First Name -> Morph to PORTFOLIO -> Slide Down */
+    async function runIntroTimeline() {
+      const startWord = CONFIG.firstName.toUpperCase();
+      const targetWord = "PORTFOLIO";
+
+      // 1. Center dot pulse & tilted bar bounce
+      dot.style.transform = "translate(0px, 24px) scale(1)";
+      await sleep(450);
+      bar.style.opacity = "1";
+      bar.style.transform = "translate(-18px, -6px) rotate(22deg)";
+      await sleep(280);
+
+      // 2. Reveal firstName letter by letter as dot hops right
+      for (let i = 1; i <= startWord.length; i++) {
+        titleEl.textContent = startWord.slice(0, i);
+        const offset = (i - startWord.length / 2) * 34;
+        const hopY = i % 2 === 0 ? 34 : -26;
+        dot.style.transition = "transform 0.14s ease-out";
+        bar.style.transition = "transform 0.14s ease-out";
+        dot.style.transform = `translate(${offset}px, 38px) scale(${1 - i * 0.05})`;
+        bar.style.transform = `translate(${offset + 14}px, ${hopY}px) rotate(${i % 2 ? -24 : 24}deg)`;
+        await sleep(130);
+      }
+
+      bar.style.opacity = "0";
+      dot.style.opacity = "0";
+      await sleep(320);
+
+      // 3. Left-to-right character morph into "PORTFOLIO"
+      const maxLen = Math.max(startWord.length, targetWord.length);
+      let current = startWord.padEnd(maxLen, " ").split("");
+      for (let i = 0; i < maxLen; i++) {
+        current[i] = targetWord[i] || "";
+        titleEl.textContent = current.join("").trimEnd();
+        await sleep(95);
+      }
+      titleEl.textContent = targetWord;
+      await sleep(320);
+
+      // 4. Slide PORTFOLIO into lower hero position & reveal nav + subtitle + particles
+      titleWrap.classList.add("settled");
+      heroSub.classList.add("visible");
+      navbar.classList.add("visible");
+      startParticleAssembly();
+    }
+
+    /* Stage 4: Scattered Particles Assembling Into Portrait */
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animStarted = false;
+    let mouse = { x: -9999, y: -9999 };
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function drawFallbackSilhouette(offCtx, w, h) {
+      offCtx.clearRect(0, 0, w, h);
+      // Studio-lit head & shoulders fallback if portrait.png is not uploaded yet
+      const headGrad = offCtx.createRadialGradient(w * 0.48, h * 0.34, 8, w * 0.5, h * 0.36, w * 0.2);
+      headGrad.addColorStop(0, "rgba(255,255,255,0.95)");
+      headGrad.addColorStop(0.7, "rgba(170,170,170,0.65)");
+      headGrad.addColorStop(1, "rgba(0,0,0,0)");
+      offCtx.fillStyle = headGrad;
+      offCtx.beginPath();
+      offCtx.arc(w * 0.5, h * 0.36, w * 0.17, 0, Math.PI * 2);
+      offCtx.fill();
+
+      const bodyGrad = offCtx.createRadialGradient(w * 0.5, h * 0.72, 15, w * 0.5, h * 0.78, w * 0.42);
+      bodyGrad.addColorStop(0, "rgba(235,235,235,0.85)");
+      bodyGrad.addColorStop(0.75, "rgba(120,120,120,0.45)");
+      bodyGrad.addColorStop(1, "rgba(0,0,0,0)");
+      offCtx.fillStyle = bodyGrad;
+      offCtx.beginPath();
+      offCtx.ellipse(w * 0.5, h * 0.82, w * 0.36, h * 0.28, 0, Math.PI, 0, false);
+      offCtx.fill();
+    }
+
+    function buildParticlesFromSource(drawFn) {
+      const off = document.createElement("canvas");
+      const sampleW = Math.min(340, Math.floor(canvas.width * 0.75));
+      const sampleH = Math.min(400, Math.floor(canvas.height * 0.78));
+      off.width = sampleW;
+      off.height = sampleH;
+      const offCtx = off.getContext("2d");
+
+      drawFn(offCtx, sampleW, sampleH);
+
+      let imgData;
+      try {
+        imgData = offCtx.getImageData(0, 0, sampleW, sampleH).data;
+      } catch (err) {
+        drawFallbackSilhouette(offCtx, sampleW, sampleH);
+        imgData = offCtx.getImageData(0, 0, sampleW, sampleH).data;
+      }
+
+      const step = window.innerWidth < 640 ? 4 : 3;
+      const offsetX = (canvas.width - sampleW * 1.35) / 2;
+      const offsetY = canvas.height * 0.12;
+      particles = [];
+
+      for (let y = 0; y < sampleH; y += step) {
+        for (let x = 0; x < sampleW; x += step) {
+          const idx = (y * sampleW + x) * 4;
+          const alpha = imgData[idx + 3];
+          const brightness = (imgData[idx] * 0.299 + imgData[idx + 1] * 0.587 + imgData[idx + 2] * 0.114);
+
+          if (alpha > 40 && brightness > 28) {
+            particles.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              tx: offsetX + x * 1.35,
+              ty: offsetY + y * 1.35,
+              size: (brightness / 255) * 1.9 + 0.55,
+              alpha: Math.min(1, (brightness / 255) * 0.95 + 0.12),
+              ease: 0.035 + Math.random() * 0.045
+            });
+          }
+        }
+      }
+    }
+
+    function preparePortrait() {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        buildParticlesFromSource((offCtx, w, h) => {
+          const scale = Math.min(w / img.width, h / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          offCtx.drawImage(img, (w - dw) / 2, h - dh, dw, dh);
+        });
+      };
+      img.onerror = () => {
+        buildParticlesFromSource(drawFallbackSilhouette);
+      };
+      img.src = CONFIG.photoFile;
+    }
+
+    function startParticleAssembly() {
+      animStarted = true;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          let targetX = p.tx;
+          let targetY = p.ty;
+
+          // Subtle interactive cursor ripple once assembled
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 6400) {
+            const dist = Math.sqrt(distSq) || 1;
+            const push = (80 - dist) * 0.35;
+            targetX -= (dx / dist) * push;
+            targetY -= (dy / dist) * push;
+          }
+
+          p.x += (targetX - p.x) * p.ease;
+          p.y += (targetY - p.y) * p.ease;
+
+          ctx.fillStyle = `rgba(235, 235, 235, ${p.alpha})`;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        }
+        requestAnimationFrame(animate);
+      }
+      if (animStarted) animate();
+    }
+
+    preparePortrait();
+    window.addEventListener("load", runIntroTimeline);
+  </script>
+</body>
+</html>
